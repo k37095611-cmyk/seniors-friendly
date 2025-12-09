@@ -1,0 +1,1228 @@
+[file name]: index.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart tech for aging in place, affordable housing, diabetes management, gentle exercise, and senior discounts">
+    <meta name="keywords" content="smart home seniors, aging in place, senior housing, diabetes management, chair yoga, senior discounts">
+    <title>Silver Living Guide - Resources for Independent Senior Living</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3d5c;
+            --secondary: #0d7ba3;
+            --accent: #10a981;
+            --neutral-light: #f5f5f5;
+            --neutral-white: #ffffff;
+            --text-dark: #1a3d5c;
+            --text-light: #555555;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--neutral-white);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--neutral-white);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--neutral-white);
+        }
+
+        nav ul {
+            display: none;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            nav ul {
+                display: flex;
+            }
+
+            nav {
+                padding: 1rem 2rem;
+            }
+        }
+
+        nav a {
+            color: var(--neutral-white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neutral-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 767px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul.mobile-menu {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                padding: 1rem;
+                gap: 1rem;
+            }
+        }
+
+        main {
+            margin-top: 70px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--neutral-white);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: var(--neutral-white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            background-color: #0d8f6d;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(16, 169, 129, 0.3);
+        }
+
+        /* Content Sections */
+        section {
+            padding: 2.5rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: var(--neutral-white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 12px 24px rgba(13, 123, 163, 0.15);
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow: auto;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--neutral-white);
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .modal h3 {
+            color: var(--secondary);
+            margin: 1rem 0 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .modal p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            display: block;
+        }
+
+        /* Signup Modal */
+        .signup-modal-content {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--neutral-white);
+            text-align: center;
+            cursor: pointer; /* Add cursor pointer to indicate clickable */
+        }
+
+        .signup-modal-content h2 {
+            color: var(--neutral-white);
+            margin-bottom: 1rem;
+        }
+
+        .signup-modal-content input {
+            width: 100%;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .signup-modal-content button {
+            width: 100%;
+            background-color: var(--accent);
+            color: var(--neutral-white);
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .signup-modal-content button:hover {
+            background-color: #0d8f6d;
+        }
+
+        /* Make form elements not clickable for redirect */
+        .signup-modal-content form,
+        .signup-modal-content input,
+        .signup-modal-content button {
+            cursor: auto;
+            pointer-events: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--neutral-white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">Silver Living Guide</a>
+        <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">☰</button>
+        <ul id="navMenu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="signin.html">Sign In</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Welcome to Silver Living Guide</h1>
+            <p>Smart tech for aging in place, affordable housing, diabetes management, gentle exercise, and senior discounts</p>
+            <button class="cta-button" aria-label="Get Free Guide" onclick="openSignupModal()">Get Free Guide</button>
+        </section>
+
+        <!-- Smart Home Devices Section -->
+        <section id="smart-home">
+            <h2>Home Smart Devices for Aging in Place</h2>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('modal1')">
+                    <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=400&h=200&fit=crop" alt="Smart doorbell camera">
+                    <div class="card-content">
+                        <h3>Smart Doorbell Cameras</h3>
+                        <p>See who's at your door from anywhere</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal2')">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=200&fit=crop" alt="Motion sensor lights">
+                    <div class="card-content">
+                        <h3>Motion Sensor Lights</h3>
+                        <p>Automatic lighting for safety at night</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal3')">
+                    <img src="https://images.unsplash.com/photo-1600298881974-6be191ceeda1?w=400&h=200&fit=crop" alt="Voice assistant">
+                    <div class="card-content">
+                        <h3>Voice Assistants (Alexa/Google)</h3>
+                        <p>Hands-free control for your home</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal4')">
+                    <img src="https://images.unsplash.com/photo-1576091160775-112216369ffb?w=400&h=200&fit=crop" alt="Fall detection">
+                    <div class="card-content">
+                        <h3>Fall Detection Wearables</h3>
+                        <p>Automatic alert system for safety</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal5')">
+                    <img src="https://images.unsplash.com/photo-1576091160550-112173f31c77?w=400&h=200&fit=crop" alt="Medication dispenser">
+                    <div class="card-content">
+                        <h3>Smart Medication Dispensers</h3>
+                        <p>Never miss a dose with reminders</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal6')">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=200&fit=crop" alt="Water shutoff">
+                    <div class="card-content">
+                        <h3>Automatic Water Shutoff</h3>
+                        <p>Prevent leaks and water damage</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal7')">
+                    <img src="https://images.unsplash.com/photo-1511707267537-b85faf00021e?w=400&h=200&fit=crop" alt="Video monitoring">
+                    <div class="card-content">
+                        <h3>Video Monitoring Systems</h3>
+                        <p>Monitor your home in real-time</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal8')">
+                    <img src="https://images.unsplash.com/photo-1527293887991-95f381e1bb47?w=400&h=200&fit=crop" alt="Smart thermostat">
+                    <div class="card-content">
+                        <h3>Smart Thermostats</h3>
+                        <p>Comfortable temperature, energy savings</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Housing Section -->
+        <section id="housing">
+            <h2>Affordable Senior Housing</h2>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('modal9')">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=200&fit=crop" alt="Section 202 housing">
+                    <div class="card-content">
+                        <h3>Section 202 Housing</h3>
+                        <p>Government-subsidized senior apartments</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal10')">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&h=200&fit=crop" alt="Low-income apartments">
+                    <div class="card-content">
+                        <h3>Low-Income Senior Apartments</h3>
+                        <p>Affordable rental options for seniors</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal11')">
+                    <img src="https://images.unsplash.com/photo-1600216453013-5caf38bef54a?w=400&h=200&fit=crop" alt="HUD housing">
+                    <div class="card-content">
+                        <h3>HUD Subsidized Complexes</h3>
+                        <p>Housing and Urban Development programs</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal12')">
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=200&fit=crop" alt="Shared housing">
+                    <div class="card-content">
+                        <h3>Shared Housing Programs</h3>
+                        <p>Live with compatible roommates</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal13')">
+                    <img src="https://images.unsplash.com/photo-1416427891411-f3b2b099d200?w=400&h=200&fit=crop" alt="Tiny home communities">
+                    <div class="card-content">
+                        <h3>Tiny Home Communities 55+</h3>
+                        <p>Modern, compact senior living</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal14')">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=200&fit=crop" alt="Co-housing">
+                    <div class="card-content">
+                        <h3>Co-Housing for Seniors</h3>
+                        <p>Community-focused living spaces</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal15')">
+                    <img src="https://images.unsplash.com/photo-1551632786-de41ec802fca?w=400&h=200&fit=crop" alt="Senior cottages">
+                    <div class="card-content">
+                        <h3>Senior Cottage Housing</h3>
+                        <p>Independent living communities</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diabetes Management Section -->
+        <section id="diabetes">
+            <h2>Diabetes Management</h2>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('modal16')">
+                    <img src="https://images.unsplash.com/photo-1576091160775-112216369ffb?w=400&h=200&fit=crop" alt="Continuous glucose monitor">
+                    <div class="card-content">
+                        <h3>Continuous Glucose Monitors</h3>
+                        <p>Real-time blood sugar tracking</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal17')">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=200&fit=crop" alt="Healthy meals">
+                    <div class="card-content">
+                        <h3>Low-Carb Meal Planning</h3>
+                        <p>Delicious recipes to manage blood sugar</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal18')">
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=200&fit=crop" alt="Foot care">
+                    <div class="card-content">
+                        <h3>Foot Care Daily Routine</h3>
+                        <p>Prevent complications with proper care</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal19')">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=400&h=200&fit=crop" alt="Blood sugar app">
+                    <div class="card-content">
+                        <h3>Blood Sugar Tracking Apps</h3>
+                        <p>Monitor trends and patterns</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal20')">
+                    <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde0b?w=400&h=200&fit=crop" alt="Insulin storage">
+                    <div class="card-content">
+                        <h3>Insulin Storage Tips</h3>
+                        <p>Keep insulin safe and effective</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal21')">
+                    <img src="https://images.unsplash.com/photo-1576091160593-112173f31c77?w=400&h=200&fit=crop" alt="A1C testing">
+                    <div class="card-content">
+                        <h3>A1C Testing Schedule</h3>
+                        <p>Track long-term blood sugar control</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal22')">
+                    <img src="https://images.unsplash.com/photo-1631217314996-d0e5526a6eca?w=400&h=200&fit=crop" alt="Emergency kit">
+                    <div class="card-content">
+                        <h3>Emergency Hypo Kits</h3>
+                        <p>Be prepared for low blood sugar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gentle Exercise Section -->
+        <section id="exercise">
+            <h2>Gentle Exercise for Seniors</h2>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('modal23')">
+                    <img src="https://images.unsplash.com/photo-1579468118864-1b9ea3c0b69b?w=400&h=200&fit=crop" alt="Chair yoga">
+                    <div class="card-content">
+                        <h3>Chair Yoga Routines</h3>
+                        <p>Flexibility and strength from a chair</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal24')">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?w=400&h=200&fit=crop" alt="Leg lifts">
+                    <div class="card-content">
+                        <h3>Seated Leg Lifts</h3>
+                        <p>Build leg strength safely</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal25')">
+                    <img src="https://images.unsplash.com/photo-1604480061183-283cecc171ce?w=400&h=200&fit=crop" alt="Wall pushups">
+                    <div class="card-content">
+                        <h3>Wall Pushups Form</h3>
+                        <p>Upper body strengthening exercise</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal26')">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=200&fit=crop" alt="Balance pose">
+                    <div class="card-content">
+                        <h3>Balance Tree Pose</h3>
+                        <p>Improve stability and coordination</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal27')">
+                    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&h=200&fit=crop" alt="Arm circles">
+                    <div class="card-content">
+                        <h3>Seated Arm Circles</h3>
+                        <p>Shoulder mobility and strength</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal28')">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=200&fit=crop" alt="Ankle flexibility">
+                    <div class="card-content">
+                        <h3>Ankle Flexibility Drills</h3>
+                        <p>Maintain mobility and prevent falls</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Senior Discounts Section -->
+        <section id="discounts">
+            <h2>Senior Discounts Guide</h2>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('modal29')">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=200&fit=crop" alt="Restaurant discounts">
+                    <div class="card-content">
+                        <h3>Restaurant Chains 10-20% Off</h3>
+                        <p>Save on dining out daily</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal30')">
+                    <img src="https://images.unsplash.com/photo-1559329007-40790056e8e4?w=400&h=200&fit=crop" alt="Hotel discounts">
+                    <div class="card-content">
+                        <h3>Hotel Discounts AARP Rates</h3>
+                        <p>Travel accommodations at reduced rates</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal31')">
+                    <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=400&h=200&fit=crop" alt="Retail senior days">
+                    <div class="card-content">
+                        <h3>Retail Senior Days (10% Wednesday)</h3>
+                        <p>Shop and save weekly</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal32')">
+                    <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=400&h=200&fit=crop" alt="Grocery savings">
+                    <div class="card-content">
+                        <h3>Grocery Store Savings</h3>
+                        <p>Senior discounts on groceries</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal33')">
+                    <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=400&h=200&fit=crop" alt="Entertainment">
+                    <div class="card-content">
+                        <h3>Entertainment Discounts</h3>
+                        <p>Movies, concerts, and events</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal34')">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=200&fit=crop" alt="Travel discounts">
+                    <div class="card-content">
+                        <h3>Travel Agency Senior Fares</h3>
+                        <p>Affordable airfare and tours</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal35')">
+                    <img src="https://images.unsplash.com/photo-1552627881-721bd8753747?w=400&h=200&fit=crop" alt="Car rental">
+                    <div class="card-content">
+                        <h3>Car Rental Discounts</h3>
+                        <p>Senior rates on vehicle rentals</p>
+                    </div>
+                </div>
+                <div class="card" onclick="openModal('modal36')">
+                    <img src="https://images.unsplash.com/photo-1576091160643-112173f31c77?w=400&h=200&fit=crop" alt="Pharmacy savings">
+                    <div class="card-content">
+                        <h3>Pharmacy Prescription Savings</h3>
+                        <p>Affordable medications and programs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="modal1" class="modal" onclick="closeModalOnBg(event, 'modal1')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal1')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=500" alt="Smart doorbell" class="modal-image">
+            <h2>Smart Doorbell Cameras</h2>
+            <h3>Ring, Logitech, and More Options</h3>
+            <p>Ring Doorbell Pro 2: $199 with crystal-clear video, motion alerts sent to your phone instantly. See visitors from anywhere in the world through your smartphone. Installation takes about 15 minutes with a standard doorknob-style install.</p>
+            <p>Features include night vision, two-way audio to talk with visitors, and integration with other smart home systems. Perfect for monitoring package deliveries and welcoming family members.</p>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal" onclick="closeModalOnBg(event, 'modal2')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal2')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500" alt="Motion lights" class="modal-image">
+            <h2>Motion Sensor Lights</h2>
+            <h3>Preventing Falls at Night</h3>
+            <p>Philips Hue Motion Sensor: $40 automatically turns on lights when movement detected. Adjustable brightness and color temperature to avoid waking up others. Battery-powered sensors work for up to 2 years.</p>
+            <p>Install in hallways, bathrooms, and bedrooms for safe nighttime navigation. Especially helpful for reducing fall risks, which is the leading cause of injury in seniors.</p>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal" onclick="closeModalOnBg(event, 'modal3')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal3')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1600298881974-6be191ceeda1?w=500" alt="Voice assistant" class="modal-image">
+            <h2>Voice Assistants (Alexa/Google)</h2>
+            <h3>Hands-Free Smart Home Control</h3>
+            <p>Amazon Echo Dot (5th Gen): $50 plays music, answers questions, controls lights and thermostats by voice command. Google Home Mini: $50 works with Google services and compatible smart home devices.</p>
+            <p>Ask to turn on lights, play audiobooks, check weather, call family members, and set medication reminders. No typing or complicated interfaces needed.</p>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal" onclick="closeModalOnBg(event, 'modal4')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal4')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1576091160775-112216369ffb?w=500" alt="Fall detection" class="modal-image">
+            <h2>Fall Detection Wearables</h2>
+            <h3>Immediate Emergency Assistance</h3>
+            <p>Apple Watch Series 9 with Fall Detection: $399 automatically detects hard falls and contacts emergency services. If the wearer doesn't respond within 60 seconds, emergency contacts are automatically notified.</p>
+            <p>Alternatives include Philips LifeLine at $30/month with a wearable button. Medical alert services can save lives by ensuring rapid response to emergencies.</p>
+        </div>
+    </div>
+
+    <div id="modal5" class="modal" onclick="closeModalOnBg(event, 'modal5')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal5')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1576091160550-112173f31c77?w=500" alt="Medication dispenser" class="modal-image">
+            <h2>Smart Medication Dispensers</h2>
+            <h3>Never Miss a Dose Again</h3>
+            <p>PillPack + Alexa: Free through Amazon Pharmacy with compatible devices. Dispenser beeps and lights up when it's time to take medication, then locks until the next scheduled dose.</p>
+            <p>Sends reminders to phone, tracks adherence, and can alert family members if a dose is missed. Reduces medication errors by up to 95% according to studies.</p>
+        </div>
+    </div>
+
+    <div id="modal6" class="modal" onclick="closeModalOnBg(event, 'modal6')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal6')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500" alt="Water shutoff" class="modal-image">
+            <h2>Automatic Water Shutoff</h2>
+            <h3>Protect Your Home from Water Damage</h3>
+            <p>Wyze Water Leak Sensor: $15-25 detects water and sends alerts to your phone instantly. Pair with smart water main shutoff valve (Aqua Controller: $300) for automatic protection.</p>
+            <p>Water damage is the second most common insurance claim. These devices can save thousands in repair costs by stopping leaks before they cause damage.</p>
+        </div>
+    </div>
+
+    <div id="modal7" class="modal" onclick="closeModalOnBg(event, 'modal7')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal7')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1511707267537-b85faf00021e?w=500" alt="Video monitoring" class="modal-image">
+            <h2>Video Monitoring Systems</h2>
+            <h3>Peace of Mind for Family</h3>
+            <p>Wyse Cam v4: $35 night vision, person detection, two-way audio. Professional systems like Vivint ($40-60/month) include 24/7 monitoring and professional installation.</p>
+            <p>Monitor entryways, common areas, and bedrooms. Video footage stored securely in the cloud or locally. Many systems integrate with smartphones for viewing anywhere.</p>
+        </div>
+    </div>
+
+    <div id="modal8" class="modal" onclick="closeModalOnBg(event, 'modal8')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal8')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1527293887991-95f381e1bb47?w=500" alt="Smart thermostat" class="modal-image">
+            <h2>Smart Thermostats</h2>
+            <h3>Comfort and Energy Savings</h3>
+            <p>Nest Learning Thermostat: $250 learns your schedule and automatically adjusts temperature. Ecobee SmartThermostat: $150 includes remote sensors for multiple rooms. Both reduce energy bills by 10-23%.</p>
+            <p>Control temperature from your phone, set schedules, and receive energy reports. Maintaining proper temperature is crucial for senior comfort and health.</p>
+        </div>
+    </div>
+
+    <!-- Housing Modals -->
+    <div id="modal9" class="modal" onclick="closeModalOnBg(event, 'modal9')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal9')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500" alt="Section 202" class="modal-image">
+            <h2>Section 202 Housing</h2>
+            <h3>Federal Housing for Low-Income Seniors</h3>
+            <p>Section 202 Program: Provides 410,000 housing units nationwide for seniors 62+. Average rent is only 30% of your income, capped at around $650-900 depending on location.</p>
+            <p>Waitlists typically 1-3 years. Units are modern, well-maintained, and located near transit. Many include congregate dining, activities, and supportive services.</p>
+        </div>
+    </div>
+
+    <div id="modal10" class="modal" onclick="closeModalOnBg(event, 'modal10')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal10')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500" alt="Low-income apartments" class="modal-image">
+            <h2>Low-Income Senior Apartments</h2>
+            <h3>Affordable Rentals in Your Community</h3>
+            <p>Many states manage low-income senior housing with rent based on 30% of gross income. Average costs range from $400-800 per month including utilities.</p>
+            <p>Contact your local Area Agency on Aging for waitlist information. Many developments include fitness centers, libraries, and organized activities for residents.</p>
+        </div>
+    </div>
+
+    <div id="modal11" class="modal" onclick="closeModalOnBg(event, 'modal11')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal11')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1600216453013-5caf38bef54a?w=500" alt="HUD housing" class="modal-image">
+            <h2>HUD Subsidized Complexes</h2>
+            <h3>Housing and Urban Development Programs</h3>
+            <p>HUD Section 8 Vouchers: Pay 30% of income toward rent for any apartment on the program. HUD also manages public housing with income limits around $35,000.</p>
+            <p>Many new HUD-backed developments offer modern amenities. Visit HUDSearch.gov to find available properties in your area.</p>
+        </div>
+    </div>
+
+    <div id="modal12" class="modal" onclick="closeModalOnBg(event, 'modal12')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal12')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500" alt="Shared housing" class="modal-image">
+            <h2>Shared Housing Programs</h2>
+            <h3>Live with Compatible Roommates</h3>
+            <p>Programs like Match-a-Senior match compatible seniors to share housing costs. Typically reduces rent by 25-50% by splitting a house or large apartment.</p>
+            <p>Services handle screening, matching, and mediation. Great for combating loneliness while reducing housing costs. Many programs arrange supportive services.</p>
+        </div>
+    </div>
+
+    <div id="modal13" class="modal" onclick="closeModalOnBg(event, 'modal13')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal13')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1416427891411-f3b2b099d200?w=500" alt="Tiny homes" class="modal-image">
+            <h2>Tiny Home Communities 55+</h2>
+            <h3>Modern Senior Living Communities</h3>
+            <p>Communities like Del Webb and Silver Lake offer tiny homes (400-800 sq ft) designed for active seniors. Many are age-restricted to 55+, creating vibrant communities.</p>
+            <p>Affordable options starting at $150k-300k, with active community centers, fitness facilities, and organized activities. Great for social engagement.</p>
+        </div>
+    </div>
+
+    <div id="modal14" class="modal" onclick="closeModalOnBg(event, 'modal14')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal14')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500" alt="Co-housing" class="modal-image">
+            <h2>Co-Housing for Seniors</h2>
+            <h3>Community-Focused Living Spaces</h3>
+            <p>Senior co-housing communities like ElderSpirit and Common Ground share facilities: common dining room, guest room, workshop space, and gardens.</p>
+            <p>Combines privacy of your own home with strong community bonds. Monthly costs typically $1,500-3,000 depending on location and amenities.</p>
+        </div>
+    </div>
+
+    <div id="modal15" class="modal" onclick="closeModalOnBg(event, 'modal15')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal15')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1551632786-de41ec802fca?w=500" alt="Cottages" class="modal-image">
+            <h2>Senior Cottage Housing</h2>
+            <h3>Independent Living in Supportive Settings</h3>
+            <p>Cottage communities offer small, independent homes with optional meal plans, housekeeping, and activities. Costs range from $2,000-4,000 monthly.</p>
+            <p>Perfect transition for those not quite ready for assisted living. On-site staff provide emergency response and support services.</p>
+        </div>
+    </div>
+
+    <!-- Diabetes Modals -->
+    <div id="modal16" class="modal" onclick="closeModalOnBg(event, 'modal16')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal16')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1576091160775-112216369ffb?w=500" alt="CGM" class="modal-image">
+            <h2>Continuous Glucose Monitors</h2>
+            <h3>Real-Time Blood Sugar Monitoring</h3>
+            <p>Dexcom G7: $300-400 checks glucose every 5 minutes, sends alerts to your phone if too high or low. FreeStyle Libre 3: $200-400, no fingerstick blood tests needed.</p>
+            <p>Many insurance plans cover CGMs for insulin-dependent seniors. Reduces finger sticks from 4-8 daily to zero. Helps prevent dangerous low blood sugar episodes.</p>
+        </div>
+    </div>
+
+    <div id="modal17" class="modal" onclick="closeModalOnBg(event, 'modal17')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal17')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Meals" class="modal-image">
+            <h2>Low-Carb Meal Planning</h2>
+            <h3>Delicious Recipes for Blood Sugar Control</h3>
+            <p>Focus on non-starchy vegetables (leafy greens, broccoli, bell peppers), lean proteins (chicken, fish, beans), and healthy fats (olive oil, nuts, avocado).</p>
+            <p>Apps like MySugr and Carb Manager help track nutrients. Keep A1C below 7% through consistent eating patterns. Working with a diabetes educator makes planning easier.</p>
+        </div>
+    </div>
+
+    <div id="modal18" class="modal" onclick="closeModalOnBg(event, 'modal18')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal18')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500" alt="Foot care" class="modal-image">
+            <h2>Foot Care Daily Routine</h2>
+            <h3>Preventing Complications</h3>
+            <p>Daily: Check feet for cuts, blisters, redness or swelling. Wash with warm (not hot) water and dry thoroughly, especially between toes. Inspect toenails monthly for ingrown nails.</p>
+            <p>Wear clean socks and well-fitting shoes. Trim toenails straight across. See a podiatrist annually. Early detection prevents serious infections and amputations.</p>
+        </div>
+    </div>
+
+    <div id="modal19" class="modal" onclick="closeModalOnBg(event, 'modal19')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal19')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=500" alt="App" class="modal-image">
+            <h2>Blood Sugar Tracking Apps</h2>
+            <h3>Monitor Trends and Patterns</h3>
+            <p>MySugr, Glucose Buddy, and Carb Manager let you log readings, meals, and medication. Identify patterns like post-meal spikes or dawn phenomenon.</p>
+            <p>Share data with your doctor or care team. Many apps integrate with CGMs for automatic logging. Trends help adjust medications and lifestyle changes.</p>
+        </div>
+    </div>
+
+    <div id="modal20" class="modal" onclick="closeModalOnBg(event, 'modal20')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal20')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde0b?w=500" alt="Insulin" class="modal-image">
+            <h2>Insulin Storage Tips</h2>
+            <h3>Keep Insulin Safe and Effective</h3>
+            <p>Unopened vials and pens: Refrigerate at 36-46°F until needed. Active insulin: Keep at room temperature (59-86°F), never in direct sunlight.</p>
+            <p>Never freeze insulin or leave in hot cars. Discard after 28 days of use. Keep backup insulin in the refrigerator. Travel: Use cooling cases to maintain temperature.</p>
+        </div>
+    </div>
+
+    <div id="modal21" class="modal" onclick="closeModalOnBg(event, 'modal21')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal21')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1576091160593-112173f31c77?w=500" alt="A1C" class="modal-image">
+            <h2>A1C Testing Schedule</h2>
+            <h3>Track Long-Term Blood Sugar Control</h3>
+            <p>A1C measures average blood sugar over 2-3 months. Test every 3 months if recently diagnosed or making medication changes. Every 6 months if stable.</p>
+            <p>Goal: A1C below 7% for most seniors, 7-8% if at risk of low blood sugar. Results help your doctor adjust your treatment plan. Keep a log of results.</p>
+        </div>
+    </div>
+
+    <div id="modal22" class="modal" onclick="closeModalOnBg(event, 'modal22')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal22')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1631217314996-d0e5526a6eca?w=500" alt="Emergency" class="modal-image">
+            <h2>Emergency Hypo Kits</h2>
+            <h3>Be Prepared for Low Blood Sugar</h3>
+            <p>Carry 15g fast-acting carbs: 3-4 glucose tablets, 5-6 hard candies, or 4oz juice. Glucagon emergency kits for severe lows (unconscious/confused).</p>
+            <p>Train family and caregivers to recognize low blood sugar symptoms: shaking, sweating, dizziness, confusion. Check kits quarterly and replace expired items.</p>
+        </div>
+    </div>
+
+    <!-- Exercise Modals -->
+    <div id="modal23" class="modal" onclick="closeModalOnBg(event, 'modal23')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal23')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1579468118864-1b9ea3c0b69b?w=500" alt="Yoga" class="modal-image">
+            <h2>Chair Yoga Routines</h2>
+            <h3>Flexibility and Strength from a Chair</h3>
+            <p>Chair yoga 10 minutes daily improves balance by 25% and flexibility by 35%. YouTube channels like "Chair Yoga with Adriene" offer free guided routines.</p>
+            <p>Benefits: Reduces joint stiffness, maintains muscle tone, improves posture, enhances blood circulation. Perfect for beginners or those with mobility limitations.</p>
+        </div>
+    </div>
+
+    <div id="modal24" class="modal" onclick="closeModalOnBg(event, 'modal24')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal24')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?w=500" alt="Leg lifts" class="modal-image">
+            <h2>Seated Leg Lifts</h2>
+            <h3>Build Leg Strength Safely</h3>
+            <p>Sit upright in a chair, straighten one leg out in front, hold 2 seconds, lower. Do 10-15 repetitions per leg, 3 times weekly. Increases quadriceps strength.</p>
+            <p>Strong legs reduce fall risk by 30-50%. Builds endurance for walking and climbing stairs. Can add light ankle weights for more challenge.</p>
+        </div>
+    </div>
+
+    <div id="modal25" class="modal" onclick="closeModalOnBg(event, 'modal25')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal25')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1604480061183-283cecc171ce?w=500" alt="Pushups" class="modal-image">
+            <h2>Wall Pushups Form</h2>
+            <h3>Upper Body Strengthening</h3>
+            <p>Stand arm's length from wall, hands on wall at shoulder height. Lean in, then push back. Do 8-12 repetitions, 3 times weekly. Easier on joints than floor pushups.</p>
+            <p>Builds chest, shoulder, and arm strength. Improves posture and functional ability for daily tasks like pushing doors open or lifting items.</p>
+        </div>
+    </div>
+
+    <div id="modal26" class="modal" onclick="closeModalOnBg(event, 'modal26')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal26')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500" alt="Balance" class="modal-image">
+            <h2>Balance Tree Pose</h2>
+            <h3>Improve Stability and Coordination</h3>
+            <p>Stand near a wall for support. Place one foot on inner thigh of other leg, hold 15-30 seconds, switch. Do 3 times per leg, 3 times weekly.</p>
+            <p>Better balance prevents 50% of fall-related injuries. Also improves leg strength and body awareness. Start holding onto a wall or chair back for support.</p>
+        </div>
+    </div>
+
+    <div id="modal27" class="modal" onclick="closeModalOnBg(event, 'modal27')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal27')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500" alt="Arms" class="modal-image">
+            <h2>Seated Arm Circles</h2>
+            <h3>Shoulder Mobility and Strength</h3>
+            <p>Sit upright, extend arms to sides. Make small circles forward for 10 seconds, then backward. Rest, repeat 5 times. Do 3-4 times weekly.</p>
+            <p>Increases shoulder flexibility and range of motion. Improves ability to reach overhead. Helps prevent frozen shoulder and improves posture.</p>
+        </div>
+    </div>
+
+    <div id="modal28" class="modal" onclick="closeModalOnBg(event, 'modal28')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal28')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" alt="Ankles" class="modal-image">
+            <h2>Ankle Flexibility Drills</h2>
+            <h3>Maintain Mobility and Prevent Falls</h3>
+            <p>Sit in chair, lift one foot off ground. Rotate ankle in circles 10 times each direction. Point toes, then flex up. Do 2-3 times weekly.</p>
+            <p>Prevents ankle stiffness and improves proprioception (body awareness). Reduces trip and fall risk. Improves circulation in feet and legs.</p>
+        </div>
+    </div>
+
+    <!-- Discount Modals -->
+    <div id="modal29" class="modal" onclick="closeModalOnBg(event, 'modal29')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal29')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Restaurants" class="modal-image">
+            <h2>Restaurant Chains 10-20% Off</h2>
+            <h3>Save on Dining Out</h3>
+            <p>IHOP: Free meal on birthday (12-month window). Denny's: 15% discount with AARP card. Golden Corral: 10% daily discount for seniors 60+. Wendy's: Senior coffee discounts.</p>
+            <p>Combine AARP membership ($16/year) with restaurant discounts to save $500+ annually. Many local restaurants offer 10% senior discounts without requiring a card.</p>
+        </div>
+    </div>
+
+    <div id="modal30" class="modal" onclick="closeModalOnBg(event, 'modal30')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal30')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1559329007-40790056e8e4?w=500" alt="Hotels" class="modal-image">
+            <h2>Hotel Discounts AARP Rates</h2>
+            <h3>Save on Travel Accommodations</h3>
+            <p>Best Western: 20-30% discount for 55+. Marriott: Special rates for seniors. Hilton: Up to 15% off with AARP membership. AAA: Members get additional 10% discounts.</p>
+            <p>Always ask about senior rates—not always advertised online. Booking directly can reveal better senior pricing than online travel sites.</p>
+        </div>
+    </div>
+
+    <div id="modal31" class="modal" onclick="closeModalOnBg(event, 'modal31')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal31')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=500" alt="Retail" class="modal-image">
+            <h2>Retail Senior Days (10% Wednesday)</h2>
+            <h3>Shop and Save Weekly</h3>
+            <p>Kohl's: 15% off Wednesdays for seniors 60+. Rite Aid: 20% off first Tuesday monthly for seniors 65+. Bealls: 20% off every Tuesday for seniors 55+.</p>
+            <p>Plan shopping trips for senior discount days. Check with your local stores for their specific senior day policies. Many offer in-store specials not advertised online.</p>
+        </div>
+    </div>
+
+    <div id="modal32" class="modal" onclick="closeModalOnBg(event, 'modal32')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal32')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=500" alt="Grocery" class="modal-image">
+            <h2>Grocery Store Savings</h2>
+            <h3>Senior Discounts on Groceries</h3>
+            <p>Kroger: Double SNAP benefits and senior discount days. Whole Foods: 10% for seniors 60+ every Wednesday. Harris Teeter: VIC card senior discounts.</p>
+            <p>Many grocers offer 10% off one day weekly for seniors. Using senior + loyalty cards can save $50-100 per month on groceries for a single person.</p>
+        </div>
+    </div>
+
+    <div id="modal33" class="modal" onclick="closeModalOnBg(event, 'modal33')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal33')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=500" alt="Entertainment" class="modal-image">
+            <h2>Entertainment Discounts</h2>
+            <h3>Movies, Concerts, and Events</h3>
+            <p>Movie Theaters: Most offer $2-3 discount for seniors 60+. Broadway: TKTS booth in NYC sells discounted senior tickets. Concerts: Many venues offer senior discounts on select performances.</p>
+            <p>Check Ticketmaster for senior pricing. Local museums often offer free or discounted admission for seniors on specific days. Theater matinee performances often have lower senior pricing.</p>
+        </div>
+    </div>
+
+    <div id="modal34" class="modal" onclick="closeModalOnBg(event, 'modal34')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal34')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=500" alt="Travel" class="modal-image">
+            <h2>Travel Agency Senior Fares</h2>
+            <h3>Affordable Airfare and Tours</h3>
+            <p>Most airlines offer 10% senior discounts on unrestricted fares. Amtrak: 15% discount for seniors 62+. Tour companies like Grand Circle Travel specialize in senior tours with discounts.</p>
+            <p>Call airlines directly instead of booking online to ask about senior fares. Travel during off-peak seasons for additional savings. Group tours often include activities and transportation.</p>
+        </div>
+    </div>
+
+    <div id="modal35" class="modal" onclick="closeModalOnBg(event, 'modal35')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal35')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1552627881-721bd8753747?w=500" alt="Car rental" class="modal-image">
+            <h2>Car Rental Discounts</h2>
+            <h3>Senior Rates on Vehicle Rentals</h3>
+            <p>Hertz: 25% for seniors 50+. Avis/Budget: 20% off for seniors 62+. Enterprise: 5-10% senior discounts. AAA members get additional discounts on top of senior rates.</p>
+            <p>Always ask about senior rates when booking. Combine with credit card benefits and loyalty programs. Weekend rates are often better than weekday pricing.</p>
+        </div>
+    </div>
+
+    <div id="modal36" class="modal" onclick="closeModalOnBg(event, 'modal36')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal36')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1576091160643-112173f31c77?w=500" alt="Pharmacy" class="modal-image">
+            <h2>Pharmacy Prescription Savings</h2>
+            <h3>Affordable Medications and Programs</h3>
+            <p>GoodRx: Compare prices across pharmacies, often $5-50 off per prescription. Walmart: Generic $4 list for common medications. Many pharmaceutical companies offer free/discounted meds for qualifying seniors.</p>
+            <p>Medicaid covers prescription costs for eligible seniors. Medicare Part D covers most prescriptions. Always ask your pharmacist about generic alternatives and discount programs.</p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal" onclick="redirectToSignIn()">
+        <div class="modal-content signup-modal-content" onclick="handleSignupModalClick(event)">
+            <span class="close-modal" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Join Silver Living Guide</h2>
+            <p>Get exclusive senior discount codes & smart home guides delivered to your email</p>
+            <form onsubmit="handleSignup(event)">
+                <input type="email" placeholder="Enter your email" required aria-label="Email address">
+                <button type="submit">Get Free Guide</button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">No spam, unsubscribe anytime. <a href="privacy.html" style="color: var(--accent);">Privacy Policy</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Silver Living Guide. Empowering seniors to live independently.</p>
+        <div>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="terms.html">Terms</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function closeModalOnBg(event, modalId) {
+            if (event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        // Signup modal functions
+        function handleSignupModalClick(event) {
+            // Stop event from bubbling to parent modal
+            event.stopPropagation();
+        }
+
+        function openSignupModal() {
+            const signupModal = document.getElementById('signupModal');
+            if (signupModal) {
+                signupModal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            event.stopPropagation(); // Prevent redirect when submitting form
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Thank you for signing up with email: ${email}\nYou will receive your free guide shortly!`);
+            closeModal('signupModal');
+        }
+
+        // Function to redirect to signin page
+        function redirectToSignIn() {
+            window.location.href = 'signin.html';
+        }
+
+        // Navigation menu toggle
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('mobile-menu');
+        }
+
+        // Set active page
+        function setActivePage() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                const openModal = document.querySelector('.modal.show');
+                if (openModal) {
+                    closeModal(openModal.id);
+                }
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            setActivePage();
+            
+            // Auto-open signup modal after 5 seconds
+            setTimeout(() => {
+                if (!document.querySelector('.modal.show')) {
+                    openSignupModal();
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
+[file content end]
